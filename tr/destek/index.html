@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/favicon.png">
+<title>Destek · SayHours</title>
+<meta name="description" content="SayHours yardım: dinleme nasıl çalışır, mikrofon izni, yedekler ve iletişim.">
+<link rel="canonical" href="https://sayhours.github.io/tr/destek/">
+<link rel="alternate" hreflang="tr" href="https://sayhours.github.io/tr/destek/">
+<link rel="alternate" hreflang="en" href="https://sayhours.github.io/support/">
+<link rel="alternate" hreflang="x-default" href="https://sayhours.github.io/support/">
+<meta property="og:title" content="Destek · SayHours">
+<meta property="og:description" content="SayHours yardım: dinleme nasıl çalışır, mikrofon izni, yedekler ve iletişim.">
+<meta property="og:url" content="https://sayhours.github.io/tr/destek/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17163D">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+  /* Düzen: gece mavisi bir kapak (uygulama ikonunun gökyüzü), altında günün çizgisi; sonra sakin, tek sütunlu bölümler. */
+  :root {
+    --bg: #F6F5FB; --card: #FFFFFF; --ink: #16152B; --muted: #646379; --line: #E4E2EE;
+    --night: #17163D; --night-2: #0D0C24; --on-night: #F4F3FF; --on-night-muted: #B9B6DA; --now: #FF7A3D;
+    --display: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --text: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0A0A14; --card: #14131F; --ink: #F2F1F8; --muted: #9C9AB2; --line: #26253A; color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg: #0A0A14; --card: #14131F; --ink: #F2F1F8; --muted: #9C9AB2; --line: #26253A; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 17px; line-height: 1.6; }
+  a { color: inherit; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--now); outline-offset: 3px; border-radius: 6px; }
+  .inner { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(26px, 4vw, 34px); font-weight: 900; letter-spacing: -.01em; }
+  h3 { font-size: 19px; font-weight: 800; }
+  p { margin: 0; }
+
+  .top { display: flex; align-items: center; gap: 12px; padding-block: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 900; font-size: 20px; }
+  .brand .logo { width: 36px; height: 36px; border-radius: 22.4%; }
+  .top nav { margin-left: auto; display: flex; gap: 18px; font-weight: 700; font-size: 15px; }
+  .top nav a { text-decoration: none; opacity: .85; }
+  .top nav a:hover { opacity: 1; text-decoration: underline; }
+
+  .cover { background: radial-gradient(120% 90% at 50% 0%, #2E2A78 0%, var(--night) 55%, var(--night-2) 100%); color: var(--on-night);
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+  .cover .top nav a { color: var(--on-night); }
+  .hero { display: grid; gap: 22px; padding-block: 28px 44px; max-width: 760px; }
+  .hero .logo { width: 88px; height: 88px; border-radius: 22.4%; box-shadow: 0 24px 50px -18px rgba(0,0,0,.6); }
+  .hero h1 { font-size: clamp(36px, 6.4vw, 60px); font-weight: 900; letter-spacing: -.025em; }
+  .hero .lead { color: var(--on-night-muted); font-size: clamp(17px, 2.2vw, 20px); max-width: 60ch; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 16px; background: var(--on-night); color: var(--night); font-family: var(--display); font-weight: 900; font-size: 17px; }
+  .cta small { color: var(--on-night-muted); font-weight: 600; font-size: 14px; }
+
+  .day { padding-block: 0 40px; }
+  .dayline { display: flex; height: 26px; border-radius: 13px; overflow: hidden; background: rgba(255,255,255,.08); position: relative; }
+  .dayline span { position: absolute; top: 0; bottom: 0; border-radius: 6px; }
+  .daylabels { display: flex; justify-content: space-between; margin-top: 8px; color: var(--on-night-muted); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .daycap { margin-top: 10px; color: var(--on-night-muted); font-size: 14px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--on-night-muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 5px; margin-right: 6px; vertical-align: 0; }
+
+  section.block { padding-block: 56px 8px; display: grid; gap: 24px; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+  .steps li::before { counter-increment: step; content: counter(step); width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: var(--ink); color: var(--bg); font-family: var(--display); font-weight: 900; }
+  .steps p, .features p { color: var(--muted); font-size: 16px; }
+  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 28px; }
+  .feature { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+  .feature .ic { grid-row: span 2; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--now) 14%, transparent); color: var(--now); }
+  .privacy-box { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; display: grid; gap: 10px; max-width: 760px; }
+  .privacy-box p { color: var(--muted); }
+  .faq { display: grid; gap: 10px; max-width: 760px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; }
+  .faq summary { cursor: pointer; font-family: var(--display); font-weight: 800; font-size: 18px; list-style-position: outside; }
+  .faq details p { margin-top: 8px; color: var(--muted); }
+
+  .doc { padding-block: 32px 24px; display: grid; gap: 28px; max-width: 760px; }
+  .doc h1 { font-size: clamp(32px, 5vw, 44px); font-weight: 900; letter-spacing: -.02em; }
+  .doc .updated, .doc .intro { color: var(--muted); }
+  .doc section { display: grid; gap: 10px; }
+  .doc section p { color: var(--muted); }
+  .page-top { border-bottom: 1px solid var(--line); }
+
+  footer { margin-top: 64px; border-top: 1px solid var(--line); }
+  footer .inner { display: flex; flex-wrap: wrap; gap: 12px 22px; padding-block: 24px 40px; color: var(--muted); font-size: 15px; font-weight: 600; }
+  footer a { text-decoration: none; } footer a:hover { text-decoration: underline; }
+  footer .copy { margin-left: auto; }
+
+  @media (max-width: 760px) {
+    .steps, .features { grid-template-columns: 1fr; }
+    .top nav { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-top"><header class="inner top">
+    <a class="brand" href="/tr/"><svg class="logo" role="img" aria-label="SayHours" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="mark-bg" cx="512" cy="470" r="720" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#241A5E"/><stop offset="1" stop-color="#09081A"/></radialGradient>
+    <radialGradient id="mark-glow" cx="512" cy="512" r="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#mark-bg)"/>
+  <line x1="512" y1="300" x2="512" y2="198" stroke="#4C8DFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="534.2" y1="301.2" x2="549.6" y2="154.3" stroke="#518AFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="556.1" y1="304.6" x2="589.7" y2="146.5" stroke="#5788FF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="577.5" y1="310.4" x2="621.2" y2="176" stroke="#5C85FF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="598.2" y1="318.3" x2="645.4" y2="212.3" stroke="#6182FF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="618" y1="328.4" x2="679.5" y2="221.8" stroke="#667FFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="636.6" y1="340.5" x2="713.6" y2="234.6" stroke="#6C7DFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="653.9" y1="354.5" x2="743.1" y2="255.3" stroke="#717AFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="669.5" y1="370.1" x2="778.7" y2="271.9" stroke="#7677FF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="683.5" y1="387.4" x2="808.7" y2="296.5" stroke="#7B74FF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="695.6" y1="406" x2="805.4" y2="342.6" stroke="#8172FF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="705.7" y1="425.8" x2="773.9" y2="395.4" stroke="#866FFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="713.6" y1="446.5" x2="767.7" y2="428.9" stroke="#8B6CFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="719.4" y1="467.9" x2="777.6" y2="455.5" stroke="#926CFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="722.8" y1="489.8" x2="795.6" y2="482.2" stroke="#9A6CFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="724" y1="512" x2="819.3" y2="512" stroke="#A16CFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="722.8" y1="534.2" x2="871.2" y2="549.8" stroke="#A86CFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="719.4" y1="556.1" x2="888.4" y2="592" stroke="#B06CFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="713.6" y1="577.5" x2="863.5" y2="626.2" stroke="#B76CFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="705.7" y1="598.2" x2="826.1" y2="651.9" stroke="#BE6BFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="695.6" y1="618" x2="805.7" y2="681.6" stroke="#C66BFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="683.5" y1="636.6" x2="781" y2="707.4" stroke="#CD6BFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="669.5" y1="653.9" x2="754.2" y2="730.1" stroke="#D46BFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="653.9" y1="669.5" x2="741.4" y2="766.8" stroke="#DC6BFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="636.6" y1="683.5" x2="723.1" y2="802.5" stroke="#E36BFF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="618" y1="695.6" x2="682.9" y2="808.1" stroke="#E56BF6" stroke-width="20" stroke-linecap="round"/>
+  <line x1="598.2" y1="705.7" x2="632.6" y2="782.9" stroke="#E86CED" stroke-width="20" stroke-linecap="round"/>
+  <line x1="577.5" y1="713.6" x2="598.6" y2="778.7" stroke="#EA6CE4" stroke-width="20" stroke-linecap="round"/>
+  <line x1="556.1" y1="719.4" x2="569.1" y2="780.6" stroke="#EC6CDA" stroke-width="20" stroke-linecap="round"/>
+  <line x1="534.2" y1="722.8" x2="541.1" y2="789.2" stroke="#EF6DD1" stroke-width="20" stroke-linecap="round"/>
+  <line x1="512" y1="724" x2="512" y2="812" stroke="#F16DC8" stroke-width="20" stroke-linecap="round"/>
+  <line x1="489.8" y1="722.8" x2="474.6" y2="867.7" stroke="#F36DBF" stroke-width="20" stroke-linecap="round"/>
+  <line x1="467.9" y1="719.4" x2="430.9" y2="893.3" stroke="#F66EB6" stroke-width="20" stroke-linecap="round"/>
+  <line x1="446.5" y1="713.6" x2="393.9" y2="875.4" stroke="#F86EAD" stroke-width="20" stroke-linecap="round"/>
+  <line x1="425.8" y1="705.7" x2="365.4" y2="841.2" stroke="#FA6EA3" stroke-width="20" stroke-linecap="round"/>
+  <line x1="406" y1="695.6" x2="338.4" y2="812.8" stroke="#FD6F9A" stroke-width="20" stroke-linecap="round"/>
+  <line x1="387.4" y1="683.5" x2="319.9" y2="776.3" stroke="#FF6F91" stroke-width="20" stroke-linecap="round"/>
+  <line x1="370.1" y1="669.5" x2="305.7" y2="741.1" stroke="#FF738B" stroke-width="20" stroke-linecap="round"/>
+  <line x1="354.5" y1="653.9" x2="270.8" y2="729.2" stroke="#FF7784" stroke-width="20" stroke-linecap="round"/>
+  <line x1="340.5" y1="636.6" x2="231.8" y2="715.5" stroke="#FF7B7E" stroke-width="20" stroke-linecap="round"/>
+  <line x1="328.4" y1="618" x2="217.3" y2="682.1" stroke="#FF7F77" stroke-width="20" stroke-linecap="round"/>
+  <line x1="318.3" y1="598.2" x2="233" y2="636.2" stroke="#FF8370" stroke-width="20" stroke-linecap="round"/>
+  <line x1="310.4" y1="577.5" x2="231" y2="603.3" stroke="#FF876A" stroke-width="20" stroke-linecap="round"/>
+  <line x1="304.6" y1="556.1" x2="234.1" y2="571.1" stroke="#FF8B63" stroke-width="20" stroke-linecap="round"/>
+  <line x1="301.2" y1="534.2" x2="235.6" y2="541.1" stroke="#FF8F5D" stroke-width="20" stroke-linecap="round"/>
+  <line x1="300" y1="512" x2="217.8" y2="512" stroke="#FF9357" stroke-width="20" stroke-linecap="round"/>
+  <line x1="301.2" y1="489.8" x2="163.1" y2="475.3" stroke="#FF9750" stroke-width="20" stroke-linecap="round"/>
+  <line x1="304.6" y1="467.9" x2="132" y2="431.2" stroke="#FF9B4A" stroke-width="20" stroke-linecap="round"/>
+  <line x1="310.4" y1="446.5" x2="141.9" y2="391.7" stroke="#FF9F43" stroke-width="20" stroke-linecap="round"/>
+  <line x1="318.3" y1="425.8" x2="169.4" y2="359.5" stroke="#FFA344" stroke-width="20" stroke-linecap="round"/>
+  <line x1="328.4" y1="406" x2="201.8" y2="332.9" stroke="#FFA645" stroke-width="20" stroke-linecap="round"/>
+  <line x1="340.5" y1="387.4" x2="248.3" y2="320.4" stroke="#FFAA46" stroke-width="20" stroke-linecap="round"/>
+  <line x1="354.5" y1="370.1" x2="293.1" y2="314.9" stroke="#FFAD46" stroke-width="20" stroke-linecap="round"/>
+  <line x1="370.1" y1="354.5" x2="307" y2="284.3" stroke="#FFB047" stroke-width="20" stroke-linecap="round"/>
+  <line x1="387.4" y1="340.5" x2="318.2" y2="245.2" stroke="#FFB448" stroke-width="20" stroke-linecap="round"/>
+  <line x1="406" y1="328.4" x2="345.3" y2="223.2" stroke="#FFB849" stroke-width="20" stroke-linecap="round"/>
+  <line x1="425.8" y1="318.3" x2="385.3" y2="227.5" stroke="#FFBB4A" stroke-width="20" stroke-linecap="round"/>
+  <line x1="446.5" y1="310.4" x2="415.6" y2="215.5" stroke="#FFBF4B" stroke-width="20" stroke-linecap="round"/>
+  <line x1="467.9" y1="304.6" x2="449.9" y2="219.9" stroke="#FFC24B" stroke-width="20" stroke-linecap="round"/>
+  <line x1="489.8" y1="301.2" x2="482.4" y2="230.3" stroke="#FFC54C" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="512" cy="512" r="120" fill="url(#mark-glow)"/>
+  <circle cx="512" cy="512" r="40" fill="#fff"/>
+</svg>
+<span>SayHours</span></a>
+    <nav aria-label="Sayfalar"><a href="/tr/destek/">Destek</a><a href="/tr/gizlilik/">Gizlilik</a><a href="/" hreflang="en" lang="en">English</a></nav>
+  </header></div>
+<main class="inner"><article class="doc">
+  <header style="display:grid;gap:8px"><h1>Destek</h1><p class="intro">En sık sorulanlara kısa cevaplar. Seninki burada yoksa bize yaz.</p></header>
+  <section><h2 style="font-size:22px">Başlarken</h2><p>Mikrofona ya da ekranın üst kısmına dokun ve ne yaptığını söyle. Susunca ya da “tamam” deyince dinleme biter. Halkaya dokunursan hemen biter, dışına dokunursan iptal olur.</p><p>Başlığı, saati ya da kategoriyi düzeltmek için şu anki işin başlığına dokun.</p></section><section><h2 style="font-size:22px">Mikrofon çalışmıyor</h2><p>iPhone’da Ayarlar uygulamasını aç, SayHours’u bul, Mikrofon ve Konuşma Tanıma’yı aç.</p></section><section><h2 style="font-size:22px">Kategori yanlış</h2><p>Başlığa dokun, doğru kategoriyi seç ve kaydet. SayHours aynı cümle ve iş için bir dahakine hatırlar.</p></section><section><h2 style="font-size:22px">Yedek ve yeni telefona geçiş</h2><p>Grafikler sayfasında indirme düğmesine dokun. Yedek dosyasını Dosyalar’a ya da iCloud Drive’a kaydet. Yeni telefonda Yedeği yükle’yi seç. Zaten olan kayıtlar tekrar etmez.</p></section><section><h2 style="font-size:22px">Verilerini silmek</h2><p>Bütün kayıtlar iPhone’unda. Uygulamayı silmek onları siler. SayHours’ta hesap yok, kayıtlarının bir kopyası da yok.</p></section><section><h2 style="font-size:22px">İletişim</h2><p>sayhourssupport@gmail.com adresine yaz.</p></section>
+</article></main>
+<footer><div class="inner"><a href="/tr/destek/">Destek</a><a href="/tr/gizlilik/">Gizlilik</a><a href="/" hreflang="en" lang="en">English</a><span class="copy">© 2026 SayHours</span></div></footer>
+</body>
+</html>

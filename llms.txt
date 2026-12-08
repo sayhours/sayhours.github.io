@@ -1,0 +1,22 @@
+# SayHours
+
+> SayHours is a voice time tracker for iPhone. Tap, say what you are doing, and it keeps the clock. See your day as a timeline and a calendar. No typing, no account.
+
+SayHours (Turkish: "SayHours: Sesli Zaman Takibi") is an iPhone app for tracking time by voice. The user taps once and says what they are doing; the app starts a timer, names the activity and picks a category (deep work, study, meals, exercise, commute, chores, self-care, hobbies, social, phone scrolling, rest, sleep). Each new sentence ends the previous activity. It shows a day line from midnight to midnight, a calendar colored by category, a page for each day and a monthly chart per activity. Entries are stored on the device; there is no account and no ads. It is free. Listening uses Apple speech recognition; voice recordings are never sent to the developer. Languages: English and Turkish.
+
+## Pages
+
+- [Home](https://sayhours.github.io/): what SayHours does, questions
+- [Privacy policy](https://sayhours.github.io/privacy/)
+- [Support](https://sayhours.github.io/support/)
+- [Türkçe](https://sayhours.github.io/tr/)
+
+## Questions
+
+- **Is there an app that tracks time by voice?** Yes, SayHours is made for that. You say what you’re doing, it starts the timer and picks the category. You never type.
+- **Do I have to start and stop timers?** No. Each new sentence ends the previous activity and starts the next one. Turn on Life mode when you don’t want to track anything.
+- **Does it work in Turkish?** Yes. The app, the listening and the categories work in English and in Turkish.
+- **Where is my data stored?** On your iPhone. There is no account. You can export a backup file or a spreadsheet whenever you like.
+- **Is SayHours free?** Yes, it’s free. There are no ads and no account.
+- **How does it understand me?** With Apple’s speech recognition, the technology behind Siri. Your voice recordings never reach SayHours.
+- **Does SayHours give advice or scores?** No. It records your day and shows it to you. What you do with it is up to you.

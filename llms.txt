@@ -16,7 +16,7 @@ SayHours (Turkish: "SayHours: Sesli Zaman Takibi") is an iPhone app for tracking
 - **Is there an app that tracks time by voice?** Yes, SayHours is made for that. You say what you’re doing, it starts the timer and picks the category. You never type.
 - **Do I have to start and stop timers?** No. Each new sentence ends the previous activity and starts the next one. Turn on Life mode when you don’t want to track anything.
 - **Does it work in Turkish?** Yes. The app, the listening and the categories work in English and in Turkish.
-- **Where is my data stored?** On your iPhone. There is no account. You can export a backup file or a spreadsheet whenever you like.
+- **Where is my data stored?** On your iPhone. From version 1.2 a backup can also be kept in your own iCloud. There is no account. You can export a backup file or a spreadsheet whenever you like.
 - **Is SayHours free?** Yes, it’s free. There are no ads and no account.
 - **How does it understand me?** With Apple’s speech recognition, the technology behind Siri. Your voice recordings never reach SayHours.
 - **Does SayHours give advice or scores?** No. It records your day and shows it to you. What you do with it is up to you.
